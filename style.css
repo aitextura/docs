@@ -1,3 +1,41 @@
 html[data-page-mode="wide"] #pagination {
   display: none !important;
 }
+
+/* Clear separation between explanatory copy and messages to send. */
+.agent-message {
+  margin: 1.5rem 0;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid rgba(124, 101, 225, .45);
+  border-left: 4px solid #8b75e8;
+  border-radius: 12px;
+  background: rgba(124, 101, 225, .08);
+}
+.agent-message-label {
+  color: #6550ad;
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: .65rem;
+}
+.agent-message p { margin: 0 !important; color: inherit; line-height: 1.75; }
+.dark .agent-message { background: rgba(167, 146, 255, .1); border-color: rgba(167, 146, 255, .5); }
+.dark .agent-message-label { color: #c4b5fd; }
+.agent-settings-link {
+  display: inline-flex;
+  flex-direction: column;
+  gap: .25rem;
+  margin-top: 1.5rem;
+  padding: .8rem 1rem;
+  border: 1px solid rgba(128, 128, 128, .4);
+  border-radius: 8px;
+  color: inherit !important;
+  text-decoration: none !important;
+  background: transparent;
+}
+.agent-settings-link span { font-size: .85rem; opacity: .8; }
+.agent-settings-link:hover { background: rgba(128, 128, 128, .08); }
+
+.agent-message p { color: #252033; }
+.dark .agent-message p { color: #eeeaf7; }
