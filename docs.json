@@ -145,55 +145,31 @@
             "iconType": "duotone",
             "groups": [
               {
-                "group": "Introduction",
-                "icon": "compass",
-                "iconType": "duotone",
-                "pages": [
-                  "en/agents/index",
-                  "en/agents/use-cases"
-                ]
-              },
-              {
-                "group": "Launch",
-                "icon": "rocket",
-                "iconType": "duotone",
+                "group": "Autonomous Agents",
                 "pages": [
                   "en/agents/quickstart",
-                  "en/agents/roles",
-                  "en/agents/connect",
-                  "en/agents/first-run"
-                ]
-              },
-              {
-                "group": "Agent Workspace",
-                "icon": "briefcase",
-                "iconType": "duotone",
-                "pages": [
-                  "en/agents/personality",
-                  "en/agents/tasks",
-                  "en/agents/schedule",
-                  "en/agents/files",
-                  "en/agents/sites",
-                  "en/agents/team"
-                ]
-              },
-              {
-                "group": "Agent Settings",
-                "icon": "gear",
-                "iconType": "duotone",
-                "pages": [
-                  "en/agents/models",
-                  "en/agents/skills",
-                  "en/agents/maintenance"
-                ]
-              },
-              {
-                "group": "Operating Rules",
-                "icon": "shield-halved",
-                "iconType": "duotone",
-                "pages": [
-                  "en/agents/limits",
-                  "en/agents/security"
+                  "en/agents/use-cases",
+                  {
+                    "group": "Detailed Settings",
+                    "icon": "sliders",
+                    "pages": [
+                      "en/agents/index",
+                      "en/agents/roles",
+                      "en/agents/connect",
+                      "en/agents/first-run",
+                      "en/agents/personality",
+                      "en/agents/tasks",
+                      "en/agents/schedule",
+                      "en/agents/files",
+                      "en/agents/sites",
+                      "en/agents/team",
+                      "en/agents/models",
+                      "en/agents/skills",
+                      "en/agents/maintenance",
+                      "en/agents/limits",
+                      "en/agents/security"
+                    ]
+                  }
                 ]
               }
             ]

@@ -1,10 +1,30 @@
 ---
 title: "Agent Models"
 sidebarTitle: "Models"
-description: "What your agent thinks with: four model slots, a catalog with prices, and connecting your own provider key directly."
+description: "Connect your ChatGPT subscription, choose a model, or use your own provider key."
 ---
 
 Out of the box, your agent already thinks and works, so you don't need to touch the models. Come here in two cases: you have your own provider key and want to pay the provider directly, or the agent has started making mistakes and you're looking for a smarter model.
+
+## Your ChatGPT subscription
+
+**Settings → General → Your Subscription**. Connect ChatGPT here to let the agent use your subscription instead of platform tokens.
+
+<Steps>
+  <Step title="Choose ChatGPT">
+    Start connecting in **Your Subscription**. This is not an API key field: provider keys are connected separately.
+  </Step>
+  <Step title="Approve sign-in">
+    Follow the connection prompts and approve access in your browser. Do not send your account password to the agent in chat.
+  </Step>
+  <Step title="Check the connection">
+    Return to the dashboard: ChatGPT should show **Connected**. You can also choose a model and view available usage allowance information here. Then send the agent a short message and check its reply.
+  </Step>
+</Steps>
+
+<Note>**ChatGPT**, **Codex**, and **Claude Code** are listed separately in this block. Connecting one does not confirm the others are connected. Claude Code is for coding tasks; to use Claude as the main model, the interface offers an API key in **Your Own Model**.</Note>
+
+The subscription has its own limits. If replies stop, check its status and remaining allowance. This does not necessarily mean Telegram has disconnected.
 
 ## Four slots
 

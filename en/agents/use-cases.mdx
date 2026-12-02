@@ -1,112 +1,146 @@
 ---
-title: "What to assign an agent"
+title: "What to Ask Your Agent"
 sidebarTitle: "Use Cases"
-description: "Five areas where people usually start: content, money, email and requests, scheduled work, and code. With example task wording."
+description: "Messaging bots, CRM and PMS, custom apps, advertising, creative assets, and dashboards. Describe the task in chat — your agent helps build the workflow."
 ---
 
-The hardest part of having an agent is figuring out what to hand it. Below are five areas where it pays off fastest, with real examples of task wording you can send to the chat almost word for word.
+You have created an agent and connected Telegram. You do not need to find a separate setting for every idea: describe the result you want. The agent will break down the task, clarify the details, help with connections, and show you the result.
 
-The general rule: hand over what you do manually on a regular basis, following the same routine. A one-off task from scratch is work for you, not for the agent.
+Below are examples of workflows you can build with an agent. They are scenarios, not a promise that every service is already connected: access to the account and the available actions must be checked before starting.
 
-## Content
+## A bot that replies to messages
 
-The agent keeps an idea bank and turns ideas into ready-made posts.
+Customers ask about prices, delivery, and availability. Instead of answering manually every time, ask your agent to help set up a customer-facing bot.
 
-| What you do | What the agent does |
-|---|---|
-| Record your thoughts as voice messages throughout the day | Transcribes them and adds them to the idea bank |
-| Write "I need a post about X" | Pulls an idea, expands it into text, and picks images |
-| Share your channel archive | Learns from it and writes drafts in your style |
-| Ask it to run a publishing calendar | Keeps the plan and reminds you what goes out tomorrow |
+<div className="agent-message">
+  <div className="agent-message-label">Send to your agent</div>
+  <p>I want a bot to handle customer messages in Telegram. Here are our prices and delivery terms. Help connect it through Inbox, prepare replies, and pass questions to me when the answer is not in the materials. Show me how it will reply first.</p>
+</div>
 
-> Take my voice messages from this week, pull three post ideas, and expand the best one into a 1,500-character post.
+The agent helps prepare reply rules, connect the customer channel, and test the conversation. Messages appear in **Inbox**, where a person can take over. Test common questions first, then allow independent replies within agreed limits.
 
-## Money
+<Note>Your private Telegram for managing the agent and the customer bot are separate channels. Customers must not be able to give commands to your assistant.</Note>
 
-The bookkeeping people usually put off until the end of the month.
+## CRM, PMS, and other services
 
-| What you do | What the agent does |
-|---|---|
-| Send photos of receipts and invoices | Sorts them into categories and keeps a spreadsheet |
-| Ask where the money went | Sends a weekly summary and shows where the budget slipped |
-| Provide a list of customers and payments | Tracks outstanding balances and reminds those who haven't paid |
+The agent is not limited to amoCRM. You can ask it to connect your work tools, configure a workflow, and handle data without having to figure out every technical detail yourself.
 
-> Every Friday at 6:00 PM, send me the week's expenses by category and a separate list of unpaid invoices.
+<div className="agent-message">
+  <div className="agent-message-label">Send to your agent</div>
+  <p>Help connect our PMS to our CRM. I want to see new bookings, payment status, and tasks for managers in one report. First check how to connect to our systems, then propose a setup and help configure it.</p>
+</div>
 
-## Email and requests
+Name the service and the task. The agent checks how it can connect, handles the setup it can perform, and asks you to do only what requires the owner: sign in, approve access, or grant permissions. After connecting, it checks the workflow on a specific example.
 
-Your inbox sorted without you.
+**What you can connect and delegate:**
 
-| What you do | What the agent does |
-|---|---|
-| Give access to your email | Filters out newsletters and surfaces what needs a reply today |
-| Show your standard replies | Drafts responses from your template — all you do is hit send |
-| Forward a new request | Logs it in a spreadsheet, sets a status, and reminds you if it's been silent for three days |
+- **CRM:** amoCRM, Kommo, and other systems — deals, contacts, pipelines, tasks, and reports.
+- **PMS for hotels and apartments:** bookings, occupancy, arrivals, departures, and payment status.
+- **Email and calendars:** inbox triage, draft emails, meetings, and reminders.
+- **Spreadsheets and documents:** data collection, reconciliation, calculations, and recurring summaries.
+- **Stores and inventory systems:** orders, products, stock, and sales reports.
+- **Other services:** explain where your data lives and what should happen — the agent will check the available way to work with it.
 
-## Schedule
+<Note>These are task examples, not a list of ready-made integrations with every product. Capabilities depend on the service and your permissions. If a direct connection is unavailable, you can start with an export or another supported method.</Note>
 
-Explain it once, and from then on it does the job on its own, without reminders. This is what sets an agent apart from any AI chat.
+## Your own CRM or app
 
-| Job | When |
-|---|---|
-| Morning brief: weather, today's meetings, important emails, urgent tasks | Every day at 8:00 AM |
-| Summary of expenses, requests, and tasks for the next week | Fridays |
-| Latest news and mentions on your topic | Every morning |
-| Price check on competitor pages | Every hour |
+If an off-the-shelf system does not fit, ask the agent to build an app for your workflow: a simple CRM, a booking log, a team portal, an inquiry form, or an internal dashboard.
 
-Set this up on the [Schedule](/en/agents/schedule) tab.
+<div className="agent-message">
+  <div className="agent-message-label">Send to your agent</div>
+  <p>Build a small CRM for our team: customers, deals, owners, and reminders. First show a prototype with fictional data. Then we will agree on data storage, employee sign-in, and backups.</p>
+</div>
 
-## Code and sites
+The agent can write code, build an interface, and refine it from your feedback in chat. Start with a small prototype: a working system needs checks for functionality, access, storage, and backup recovery. A good-looking screen does not mean a CRM is ready for real customers.
 
-The agent writes code, publishes it, and keeps it running — no server or deployment on your side.
+## Setting up advertising accounts and other software
 
-- Everything it puts in the `site/` folder is instantly available online at the agent's address — you can ask it to build a landing page or an internal dashboard right in the chat. See [Sites](/en/agents/sites).
-- Small tools for yourself — a task manager, a calculator, a request form — get built through a regular conversation in Telegram.
-- Recurring scripts: processing exports, scraping pages, converting spreadsheets.
+Ask the agent to understand a work tool and configure it for your needs: an advertising account, analytics, an email marketing service, a task tracker, or other software. Describe the result you want, not a sequence of buttons.
 
-## What else people assign
+<div className="agent-message">
+  <div className="agent-message-label">Send to your agent</div>
+  <p>Help set up our advertising account: check the current settings, analytics connection, and conversion goals. Show me a plan of changes first, then help implement and test them. Get my separate approval before launching ads or spending money.</p>
+</div>
 
-<AccordionGroup>
-  <Accordion title="Sales quality control">
-    The agent is connected to work chats and checks managers' replies against your guidelines around the clock. It's a QA department that never gets tired and never goes easy on colleagues.
-  </Accordion>
+In the same way, you can ask for a sales pipeline, employee roles, notifications, reports, or data exchange between apps. The agent checks how it can work with the service, clarifies the permissions needed, and helps configure it. You handle sign-in and owner approvals.
 
-  <Accordion title="Negotiations and booking">
-    A real example: ten clubs with courts, no free slots. The agent checked the websites every few minutes and grabbed a slot the moment someone canceled, then messaged the coaches and agreed on a time itself. Swap the court for a supplier and the coach for a contractor — the mechanics are the same.
-  </Accordion>
+**What you get:** a configured workflow tested on a specific example — or a clear list of what remains to be done. Capabilities depend on the service and available tools; the connection and result must be tested, not assumed to work from a description alone.
 
-  <Accordion title="Validating an idea before investing">
-    Before you put money into development, the agent combs through open repositories and the market to assess how crowded the niche is: a list of existing solutions often saves the team weeks of work.
-  </Accordion>
+## Creative assets for your tasks
 
-  <Accordion title="Several agents in one chat">
-    Once you have more than one agent, split them by topic: one collects data, another writes text, a third sends reminders. Within a single agent, [personas](/en/agents/team) do the same.
-  </Accordion>
+Give the agent product photos, brand colors, and examples you like. It can help prepare copy and images for your chosen channels.
 
-  <Accordion title="Personal tasks">
-    Tracking meals from a photo of your plate, a voice-note journal, a study plan from textbook photos, a schedule for kids' activities. The limit here isn't technical: just don't pile everything onto one agent.
-  </Accordion>
-</AccordionGroup>
+<div className="agent-message">
+  <div className="agent-message-label">Send to your agent</div>
+  <p>Create three ad concepts for this product: understated, bold, and focused on benefits. Use our colors and do not invent discounts. Show me the options, then prepare the chosen one in the sizes we need.</p>
+</div>
 
-## Where to start
+Choose a direction and give feedback in the same chat. Before using the result, check the product image, wording, prices, and offer terms. The agent needs an available tool to generate images; if it does not have one, it must be connected first.
 
-Pick one task you do manually every week and hand it over completely. Not five at once — [memory is finite](/en/agents/personality), and an agent with five areas of responsibility performs worse than one with a single area.
+## A dashboard instead of manual reports
 
-The ready-made roles in the wizard are already set up for these scenarios: **Automator**, **Finance Assistant**, **SMM Manager**, **Morning Briefing**. See the full list in [Roles](/en/agents/roles).
+Advertising is in one account, inquiries in a CRM, and sales in a spreadsheet. The agent can help combine them into one report and build a page with the metrics.
 
-## What's next
+<div className="agent-message">
+  <div className="agent-message-label">Send to your agent</div>
+  <p>Build a dashboard with ad spend, leads, cost per lead, and paid sales. Start with these exports. Show how you calculate the metrics and prepare a page I can view. Do not publish customers' personal data.</p>
+</div>
 
-<CardGroup cols={2}>
-  <Card title="Create an agent" icon="rocket" href="/en/agents/quickstart">
-    Three wizard steps and deployment in a minute
-  </Card>
-  <Card title="Roles" icon="id-badge" href="/en/agents/roles">
-    25 ready-made roles — personality and first tasks fill in automatically
-  </Card>
-  <Card title="Schedule" icon="clock" href="/en/agents/schedule">
-    Scheduled jobs: the agent runs them without you
-  </Card>
-  <Card title="Where the agent breaks" icon="triangle-exclamation" href="/en/agents/limits">
-    What it does poorly and how to catch it
-  </Card>
-</CardGroup>
+Agree on sources, the reporting period, and formulas first. The agent prepares tables or charts, and you check the numbers against the source data. Automatic updates need working connections and an agreed schedule; a report built from a one-off export does not update itself.
+
+After checking it, you can ask:
+
+<div className="agent-message">
+  <div className="agent-message-label">Send to your agent</div>
+  <p>Send me a summary of yesterday every morning at 9:00 Moscow time. If a source is unavailable, tell me and show when it was last updated. Do not present old data as current.</p>
+</div>
+
+## Websites, video, and more ideas
+
+You do not have to start with integrations. You can ask the agent for a standalone deliverable:
+
+- **A website or landing page:** structure, copy, design, an inquiry form, and a preview link.
+- **Video:** a script, storyboard, voiceover, subtitles, or an edit from your materials; generation requires a connected video tool.
+- **A presentation:** a partner proposal, sales deck, or team report.
+- **Documents:** employee instructions, guides, checklists, and email templates.
+- **Research:** competitor comparisons, vendor shortlists, ideas, and sources.
+- **A small tool:** a calculator, form, task log, or app for your workflow.
+
+<Accordion title="If you run a hotel: more ideas">
+  <div style={{fontSize: '0.9em', lineHeight: '1.65'}}>
+    <ul>
+      <li><strong>Guest profiles:</strong> analyze reviews, booking motivations, and common questions.</li>
+      <li><strong>Content:</strong> a posting plan, weekday offers, website copy, and room videos.</li>
+      <li><strong>A morning briefing:</strong> arrivals, departures, room readiness, promises to guests, and shift tasks.</li>
+      <li><strong>PMS and CRM:</strong> combine bookings and payments in a report and find unanswered inquiries.</li>
+      <li><strong>Reviews:</strong> identify recurring issues and draft replies to guests.</li>
+      <li><strong>Nearby partners:</strong> shortlist guides, transfers, breakfasts, and joint offers.</li>
+      <li><strong>Your team:</strong> housekeeping checklists, front-desk guides, and onboarding instructions.</li>
+      <li><strong>A website and dashboard:</strong> a special-offer page, a guest guide, or a metrics summary.</li>
+    </ul>
+    <p>Connect data sources and recurring actions as needed. <a href="https://site-6b0594705fd660c5a28d0388.agents.aitextura.com/">More ideas and an instruction library for hotels (in Russian) ↗</a></p>
+  </div>
+</Accordion>
+
+## One workflow — from inquiry to result
+
+These tasks can work together: **creative asset → advertising → customer message → deal or booking → report**. You manage the work through chat, while the agent helps carry out the steps and track results.
+
+You do not need to launch the whole chain at once. Set up one working part, test it, and add the next.
+
+- **Set the task:** what you want and how you will know it works.
+- **Provide access:** the agent handles the connection while you approve sign-in and permissions.
+- **Review the result:** a test conversation, deal, booking, creative asset, or report.
+- **Delegate routine work:** agree on the rules for independent work and a schedule where needed.
+
+<Tip>“Everything through the agent” means one place to assign tasks and receive results. Connect access as needed, and set the limits of independent work yourself.</Tip>
+
+<Card title="Create Your Agent" icon="rocket" href="/en/agents/quickstart">
+  Connect your assistant and start with one task
+</Card>
+
+<a className="agent-settings-link" href="/en/agents/index">
+  <strong>Detailed settings →</strong>
+  <span>For developers and AI agents</span>
+</a>

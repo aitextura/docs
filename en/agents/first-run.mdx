@@ -1,106 +1,68 @@
 ---
-title: "First Run"
-sidebarTitle: "First Run"
-description: "Your first conversation with the agent is an introduction and briefing, following a script the platform put in its file. What it asks, how to answer, and why the first task takes half an hour."
+title: "Your First Conversation"
+sidebarTitle: "First Conversation"
+description: "Introduce yourself, give the agent a small task, and agree on which actions require your permission."
 ---
 
-A fresh agent doesn't wait for commands — it starts the introduction itself and draws out what it needs to do its job. Half an hour for the first task and a minute for the same task a week later isn't an exaggeration, it's the usual curve: the agent writes down in its files how to do it.
+Once connected, you can simply message the agent. You do not need to fill in all the personality documents, choose skills, and set up a schedule first. Start with a conversation and one small task.
 
-## The first conversation
+## Introduce yourself
 
-Type "Hi" — in the workspace chat, or in Telegram if the channel is already connected.
+Open **Chat** in the dashboard or message the agent in your connected Telegram. If the agent asks introductory questions, answer them. If it is ready to work immediately, share the essentials yourself:
 
-<Frame>
-  <img src="/assets/images/ru/agents/chat-onboarding.jpg" alt="The agent's reply to “Hi”: a greeting, a question about how to address you, three name options, and a question about your routine" />
-</Frame>
+> My name is Anna. Keep your tone professional and your replies short. I run a small shop. My time zone is Moscow. Help with emails and planning. Do not send anything to customers or publish anything without my confirmation.
 
-This isn't a canned greeting. The agent's memory has a `memory/ONBOARDING.md` file — a first-run script that it follows step by step and then deletes at the end: the file's absence is the "introduction complete" marker. You can view or rewrite the script on the [Personality](/en/agents/personality) tab.
+It helps to specify:
 
-<Frame>
-  <img src="/assets/images/ru/agents/onboarding.jpg" alt="The ONBOARDING.md document: the “Introduction” and “Briefing” steps with the questions the agent asks on first run" />
-</Frame>
+- what you do and what you need help with;
+- how to address you and how detailed replies should be;
+- your time zone;
+- how to present results;
+- which actions require separate permission.
 
-## What it asks
+Ask the agent to briefly repeat the rules. If they are correct, ask it to save them in long-term memory. For details about saved information, see [Personality and Memory](/en/agents/personality).
 
-| Step | Question | What happens to the answer |
-|---|---|---|
-| **Introduction** | How to address you: your name, and whether to be formal or casual | Saved to the **About User** document |
-| **Introduction** | What to call the agent — it suggests 2–3 name options | Saved to the **Personality** document |
-| **Briefing** | What routine eats up your time every week | Becomes the basis for the first tasks |
+## Give it a first task
 
-The questions come one at a time — answer the same way, one at a time. An agent that gets everything dumped on it at once will simply lose some of it.
+A good first task has a clear result and does not require connecting several services at once.
 
-<Tip>Tell it your time zone in the very first conversation. Without it, scheduled jobs will run at the wrong time, and "send the summary at 6:00 PM" will come as a surprise.</Tip>
-
-## What to tell it right away
-
-The more precisely you describe your situation, the fewer questions it will ask later.
-
-- What your business does and who your customers are — in one paragraph.
-- Where the materials it will work with are: drive, spreadsheets, email.
-- How you want to receive results: briefly in Telegram, as a file, as a spreadsheet.
-- What it must not do without your permission — message people, publish, spend money.
-
-Duplicate that last point in the **Rules** document on the [Personality](/en/agents/personality) tab: the agent rereads what's written in the file in every new conversation, while what you said in the chat can be lost when the history gets compressed.
-
-## The first task
-
-Start with the routine you named in the briefing. Here's what happens next:
+> Here are the points for an email to a partner. Prepare a short draft and keep all dates and amounts. Ask if anything is missing. Do not send it yet.
 
 <Steps>
-  <Step title="It clarifies the details">
-    It asks about the format, the data source, and what counts as a finished result. That's normal: the agent isn't a genius, it's a doer that needs boundaries.
+  <Step title="Provide the materials">
+    Send text, a file, or an accessible link. Say what you need: a list, table, email, or finished file.
   </Step>
-  <Step title="It lacks access">
-    Need a drive, email, or a spreadsheet? Ask right in the chat: "how do I connect Google Drive?". It explains step by step what to click and installs the missing [skill](/en/agents/skills) itself.
+  <Step title="Answer clarifying questions">
+    The agent may need a deadline, format, or more information. You do not need to guess settings in advance — discuss what this task needs.
   </Step>
-  <Step title="It does the work and shows the result">
-    Check the actual result, not the report — the agent may say "done" after doing half. Learn more: [Where the agent breaks](/en/agents/limits).
+  <Step title="Review the result">
+    Check the facts, links, and file, not just the “done” message. Ask for corrections. Sending or publishing is a separate action after approval.
   </Step>
-  <Step title="It writes down how it was done">
-    The workflow goes into its files. Next time the same task takes minutes, because it doesn't need to figure it out again.
+  <Step title="Save a workflow that works">
+    If you will repeat the work, ask the agent to save the agreed rules. For a recurring task, separately agree on the time, time zone, and where to send the result.
   </Step>
 </Steps>
 
-<Warning>For the first tasks, use "show me what you're going to do" mode — and only then let it act on its own. Permissions grow as trust grows; they aren't granted in advance: [Security and Access](/en/agents/security).</Warning>
+## Connect services as needed
 
-## FAQ
+Need email, a calendar, or a spreadsheet? Describe the task in chat and ask what access is needed. The agent will help with the connection, then should test the required action — for example, reading a selected spreadsheet.
 
-<AccordionGroup>
-  <Accordion title="The agent jumped straight into work and didn't say hello">
-    That means the first-run script has already been completed and the file deleted — this happens if you chatted with the agent earlier. No big deal: just tell it about yourself in a regular message, and it will add that to its files.
-  </Accordion>
+<Note>ChatGPT gives the agent a model; Telegram gives you a communication channel. Access to email, CRM, and other services is configured separately.</Note>
 
-  <Accordion title="I gave the wrong answer — can I redo it?">
-    Yes. Everything it wrote down is stored as text on the [Personality](/en/agents/personality) tab: the **About User** document is about you, **Personality** is about the agent. Open it, edit, and click **Save**. Changes take effect in the next conversation; no restart needed.
-  </Accordion>
+## If the result misses the mark
 
-  <Accordion title="It keeps asking the same thing">
-    Check whether the **Memory** ability is enabled under **Settings → Abilities**: without it, the agent doesn't retain facts between conversations. If it's enabled, write the recurring fact into the **Long-Term Memory** document yourself — that's more reliable than waiting for the agent to save it.
-  </Accordion>
-
-  <Accordion title="The first task has been running for an hour">
-    Stop it and break it into parts. A sign the task is too big: the agent goes in circles clarifying details instead of showing an intermediate result. Give it a piece, accept it, give it the next one.
-  </Accordion>
-
-  <Accordion title="I want to redo the introduction">
-    Open the **Personality** tab, find the `ONBOARDING.md` document in the **Memory** block, and paste the script back in — the agent will run it in the next conversation. You can easily write the script in your own words: it's plain text with steps.
-  </Accordion>
-</AccordionGroup>
+| What happened | What to try |
+|---|---|
+| The answer is too generic | Provide source data and an example of the result you want |
+| The agent keeps asking questions without showing anything | Make the task smaller and ask for an initial result |
+| A rule was forgotten again | Ask whether it was saved in long-term memory |
+| It says “done,” but there is no file or result | Ask for a link or the actual file and check it |
 
 ## What's next
 
 <CardGroup cols={2}>
-  <Card title="Personality and Memory" icon="brain" href="/en/agents/personality">
-    The files where the agent records you and itself
-  </Card>
-  <Card title="Tasks" icon="table-columns" href="/en/agents/tasks">
-    A board that shows what it has taken on
-  </Card>
-  <Card title="Schedule" icon="clock" href="/en/agents/schedule">
-    The first scheduled job — a morning summary
-  </Card>
-  <Card title="Security and Access" icon="shield-halved" href="/en/agents/security">
-    What to allow, and what to hold back until trust is built
-  </Card>
+  <Card title="Personality and Memory" icon="brain" href="/en/agents/personality">How your agreements are saved</Card>
+  <Card title="Schedule" icon="clock" href="/en/agents/schedule">When a task should repeat</Card>
+  <Card title="Security and Access" icon="shield-halved" href="/en/agents/security">What to allow your agent to do</Card>
+  <Card title="What to Ask Your Agent" icon="lightbulb" href="/en/agents/use-cases">Ideas for your next tasks</Card>
 </CardGroup>
