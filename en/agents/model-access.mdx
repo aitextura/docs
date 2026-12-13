@@ -1,0 +1,45 @@
+---
+title: "Connect ChatGPT or your own API key"
+sidebarTitle: "Model access"
+description: "Choose AI TEXTURA models, a ChatGPT subscription for OpenClaw, or your provider's API key for OpenClaw and Hermes. Check which allowance applies."
+---
+
+Keep an active [AI TEXTURA plan with autonomous agent hosting](/en/agents/plans-and-credits) to run your assistant. Your plan covers hosting. You can choose which account the agent uses for model requests.
+
+| Option | OpenClaw | Hermes | What a reply uses |
+| --- | --- | --- | --- |
+| AI TEXTURA models | Yes | Yes | Included credits, then your additional balance if you allow it |
+| ChatGPT subscription through the AI TEXTURA dashboard | Yes | No | The allowance of the connected ChatGPT account |
+| Your own API key | Yes | Yes | Your balance with the model provider |
+
+You can start with AI TEXTURA models. If you already pay for ChatGPT and want to use that subscription, select OpenClaw when you [create an agent](/en/agents/quickstart). The Hermes dashboard has no option to connect a ChatGPT subscription.
+
+## Connect ChatGPT to OpenClaw
+
+1. Sign in as the organization owner. Open the [autonomous agent](https://app.aitextura.com/agent-host) you want to connect and check that it is running.
+2. Go to **Settings → General → Your own subscription**. If the agent uses your API key, wait for active tasks to finish and switch back to a platform model first.
+3. Under **ChatGPT**, select **Connect**. Follow the sign-in instructions and approve access in your browser. The Codex and Claude Code sign-ins are separate.
+4. Return to the dashboard. Check the connection status and selected model. If you use Telegram, ask a short question in Telegram, such as “What is 7 × 8?” Wait for the reply in that conversation.
+
+Connect each agent separately. Agents connected to the same ChatGPT account share that account's limits.
+
+<Warning>
+  Keep passwords, sign-in codes, API keys, and Telegram bot tokens out of chats and support requests. Enter a sign-in code only on the sign-in page you opened during setup.
+</Warning>
+
+## What do the 5-hour and weekly limits mean?
+
+Check **Limit remaining** under **Your own subscription**. When the provider shows both periods, a single task counts against both allowances. One can run out while the subscription stays active.
+
+For example, you might have 0% left for the five-hour period and 60% left for the week. You can resume using the subscription after the five-hour allowance resets. That reset does not replenish the weekly balance. If you have reached the weekly limit, a five-hour reset alone will not restore access. Check the next reset time in the dashboard or with your provider.
+
+**An AI TEXTURA top-up does not increase your ChatGPT allowance.** To continue sooner, check your remaining platform credits. Then choose **Disconnect subscription** on the ChatGPT card and confirm the switch back to AI TEXTURA models. Your conversation stays available. You will need to sign in again to reconnect ChatGPT.
+
+## Connect your own API key to OpenClaw or Hermes
+
+1. Confirm that your provider gives you API access to the selected model. Chat subscriptions and API usage can have separate limits.
+2. If you connected ChatGPT, disconnect it for this agent first. Open **Settings → General → Your own model (your key)**.
+3. Select your provider, enter the key in the dedicated field, and specify a model. Select **Verify & connect**. Wait for the agent to restart.
+4. Ask a short question and check the reply. To switch back to AI TEXTURA models, select **Revert to our model**.
+
+If your agent still does not reply, [check the channel and the latest run](/en/agents/troubleshooting) before repeating the task.
