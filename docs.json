@@ -147,8 +147,12 @@
               {
                 "group": "Autonomous Agents",
                 "pages": [
+                  "en/agents/choose-agent",
                   "en/agents/quickstart",
                   "en/agents/use-cases",
+                  "en/agents/plans-and-credits",
+                  "en/agents/model-access",
+                  "en/agents/troubleshooting",
                   {
                     "group": "Detailed Settings",
                     "icon": "sliders",
@@ -333,8 +337,12 @@
               {
                 "group": "Автономные агенты",
                 "pages": [
+                  "ru/agents/choose-agent",
                   "ru/agents/quickstart",
                   "ru/agents/use-cases",
+                  "ru/agents/plans-and-credits",
+                  "ru/agents/model-access",
+                  "ru/agents/troubleshooting",
                   {
                     "group": "Подробные настройки",
                     "icon": "sliders",

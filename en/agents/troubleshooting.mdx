@@ -1,0 +1,48 @@
+---
+title: "When your agent stops replying"
+sidebarTitle: "Troubleshooting"
+description: "Troubleshoot an autonomous agent that is silent in Telegram or the dashboard, has reached a model limit, or misses voice messages."
+---
+
+If OpenClaw or Hermes stops replying, check the agent’s status and send a short message in the dashboard chat. If it went silent after you asked it to send an email or change data, check the result in the service where the action was supposed to happen first.
+
+## No reply
+
+<AccordionGroup>
+  <Accordion title="Why is the agent silent in both Telegram and the dashboard?">
+    1. Open the agent card. If the status is **Stopped**, start the agent and wait for **Running**. If it is restarting, wait until it is ready.
+    2. Check which model is selected and look for a limit notice or a connection error.
+    3. When the agent is free, send a short dashboard message like “Reply with the word ‘ready’.” If it still does not answer, check the model limits and when to contact support.
+  </Accordion>
+  <Accordion title="Why does the agent reply in the dashboard but stay silent in Telegram?">
+    If the agent is already working on a task in that Telegram chat, your next message may wait in a queue. Let the current task finish and check the conversation. Repeated messages may add another copy of the task to the queue.
+
+    If the agent still stays silent in Telegram, open **Communication → Messengers** in the dashboard. Check that Telegram is connected, that you opened the right bot, and that your account is allowed to message the agent. Then send one short text message without assigning a task. See [Connect Telegram](/en/agents/connect).
+  </Accordion>
+  <Accordion title="Why does the agent answer text but miss voice messages?">
+    When the current task finishes, send a short voice message without assigning a task, such as “Repeat the word ‘ready’.” If you still get no reply, type the same phrase. If text works and voice messages remain unanswered, send the task as text and tell Support that the issue only affects voice messages.
+  </Accordion>
+</AccordionGroup>
+
+## Limits and context
+
+<AccordionGroup>
+  <Accordion title="What should I do if I reach a limit?">
+    Check how the selected model is connected. For an AI TEXTURA model, check your [plan and available allowance](/en/agents/plans-and-credits). For a connected ChatGPT subscription or a model using your own API key, check your limits with the provider. If you see a reset time, wait for the limit to reset. To continue sooner, switch to another available model with capacity remaining. See [Model access](/en/agents/model-access) for details.
+  </Accordion>
+  <Accordion title="Will `/new` help, and what happens to the conversation context?">
+    When the bot opens a new Telegram conversation with `/new`, your limit stays the same. Your limits and balance depend on AI TEXTURA or your account with the provider.
+
+    The previous messages are outside the context of the new conversation. A long conversation can also lose details when its history is shortened. To resume an earlier task, bring over a short summary, links to the files, and the last result you verified.
+  </Accordion>
+</AccordionGroup>
+
+## Before retrying
+
+If a reply stopped after you asked the agent to take an action, open the service where the result should appear. Check your sent folder, the CRM record, or the relevant file. If part of the task is already done, ask the agent to resume from a specific step. Repeating the whole task can create duplicates.
+
+## When to contact support
+
+Open [Support](/en/guides/support) if the agent is running, the model has capacity, and a short text message still gets no reply. Contact Support if the issue keeps recurring in Telegram or affects only voice messages.
+
+Include the agent’s name and engine, the selected model, the date and time with your time zone, the channel, and any error text. Describe what happened when you sent a short text message in the dashboard and in Telegram. Keep passwords, API keys, and bot tokens in your settings.
