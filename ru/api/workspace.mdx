@@ -3,7 +3,7 @@ title: "API и MCP"
 description: "Подключите Codex, Claude Code, LiteLLM или другой MCP-клиент к своей организации AI TEXTURA с помощью персонального ключа."
 ---
 
-Один персональный ключ работает с REST API и MCP AI TEXTURA в выбранной организации. Codex и Claude Code подключаются по MCP, LiteLLM может создать инструменты из OpenAPI, а собственное приложение может обращаться по REST. Маршруты, параметры и примеры собраны в [справочнике API и MCP](https://api.aitextura.com/). [OpenAPI JSON](https://api.aitextura.com/openapi.json)
+Один персональный ключ работает с REST API и MCP AI TEXTURA в выбранной организации. Codex и Claude Code подключаются по MCP, LiteLLM может создать инструменты из OpenAPI, а собственное приложение может обращаться по REST. Маршруты, параметры и примеры собраны в [справочнике API и MCP](https://api.aitextura.com/reference). [Swagger UI](https://api.aitextura.com/swagger/) · [OpenAPI JSON](https://api.aitextura.com/openapi.json)
 
 Для OpenClaw и Hermes на хостинге AI TEXTURA владелец организации может включить [доступ к кабинету прямо в настройках агента](#подключите-кабинет-к-openclaw-или-hermes).
 
@@ -23,6 +23,7 @@ description: "Подключите Codex, Claude Code, LiteLLM или друго
 | **Оплата** · `billing:read` | Доступные сведения о балансе, тарифе и использовании. |
 | **Содержимое** · `content:read` | Доступные инструкции ИИ-сотрудников, записи FAQ и правила. |
 | **Диалоги** · `conversations:read` | Разрешённые диалоги, реплики, сведения о профилях и собственные обращения поддержки. |
+| **Загрузка файлов в базу знаний** · `knowledge:upload` | Временная загрузка файла в доступную папку при наличии прав просмотра и редактирования базы знаний. Для подготовки импорта нужны **Предложения изменений**. |
 | **Вложения в поддержку** · `support:attachments` | Временная загрузка файла для собственного обращения. Для отправки также нужны **Предложения изменений** и подтверждение в кабинете. |
 | **Предложения изменений** · `changes:propose` | Подготовку черновика, который вы можете проверить и подтвердить в кабинете. |
 
@@ -88,7 +89,7 @@ codex mcp list
 3. Для личного шлюза задайте `auth_type: bearer_token` и передайте ключ AI TEXTURA как `auth_value` из защищённой конфигурации шлюза. Ограничьте доступ к этой конфигурации и серверу MCP владельцем ключа. Для доступа к самому LiteLLM используйте учётные данные шлюза.
 4. Вызовите импортированный `get_context`. LiteLLM может добавить алиас к имени инструмента. Для JSON-запросов POST передавайте параметры в объекте `body`.
 
-Например, для `get_conversation_overview` передайте `{"body":{"period":"last7"}}`. Доступ к инструментам проверяется по `availableOperations`, даже если импорт OpenAPI показывает больше операций. Загрузка файла в обращение использует [отдельный сценарий](#подготовьте-вложение-в-поддержку). [Импорт OpenAPI в LiteLLM](https://docs.litellm.ai/docs/mcp_openapi)
+Например, для `get_conversation_overview` передайте `{"body":{"period":"last7"}}`. Доступ к инструментам проверяется по `availableOperations`, даже если импорт OpenAPI показывает больше операций. Для загрузки файлов используйте сценарий [вложения в поддержку](#подготовьте-вложение-в-поддержку) или [загрузки в базу знаний](#подготовьте-файл-для-базы-знаний). [Импорт OpenAPI в LiteLLM](https://docs.litellm.ai/docs/mcp_openapi)
 
 ### Другой MCP-клиент
 
@@ -96,12 +97,20 @@ codex mcp list
 
 ## Установите навык AI TEXTURA
 
-Скачайте [навык AI TEXTURA (ZIP)](https://app.aitextura.com/downloads/aitextura.zip) и распакуйте папку `aitextura` целиком. В архиве есть `SKILL.md`, инструкции и локальный скрипт для временной загрузки вложения.
+В [Настройках → API и MCP](https://app.aitextura.com/settings?tab=mcp) выберите **Codex** или **Claude Code**. Нажмите **Скопировать сообщение** и отправьте текст выбранному приложению. В нём уже есть адрес навыка и просьба проверить подключение. Сам ключ сохраните локально. Если приложение не может получить архив по ссылке, прикрепите ZIP к сообщению.
+
+### Установка вручную
+
+Скачайте [навык AI TEXTURA (ZIP)](https://api.aitextura.com/downloads/aitextura.zip) и распакуйте папку `aitextura` целиком. В архиве есть `SKILL.md`, инструкции и локальные скрипты для временной загрузки вложений и файлов базы знаний.
 
 - **Codex** — поместите папку в `~/.agents/skills/aitextura` для личного использования или в `.agents/skills/aitextura` в проекте. В новой сессии вызовите `$aitextura`. [Расположение навыков Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 - **Claude Code** — поместите папку в `~/.claude/skills/aitextura` или `.claude/skills/aitextura` в проекте. Вызовите `/aitextura`. [Расположение навыков Claude Code](https://code.claude.com/docs/en/skills#choose-where-skills-load)
 
+В `references/install-ru.md` лежит готовая просьба для Codex или Claude Code. Скопируйте её и приложите ZIP. Клиент проверит подключение и доступные операции, а ключ останется в локальном окружении. Если не открывается основная ссылка, используйте [резервную загрузку ZIP](https://app.aitextura.com/downloads/aitextura.zip).
+
 Навык помогает выбрать инструменты и объясняет, как трактовать ответы. Подключение MCP и секрет настраиваются отдельно. При переносе навыка на другой компьютер копируйте папку без ключа и настройте секрет на новом устройстве.
+
+Адрес MCP предназначен для клиента. Если открыть `https://api.aitextura.com/mcp` в браузере, запрос GET может вернуть `405 Method Not Allowed`. Для просмотра операций используйте [справочник API и MCP](https://api.aitextura.com/reference) или [Swagger UI](https://api.aitextura.com/swagger/).
 
 ### Добавьте правила в проект
 
@@ -109,7 +118,7 @@ codex mcp list
 
 ## Проверьте REST API
 
-В [интерактивном справочнике](https://api.aitextura.com/) можно найти операцию по задаче, пути или `operationId`, проверить тип операции и скопировать пример. [OpenAPI JSON](https://api.aitextura.com/openapi.json)
+В [интерактивном справочнике](https://api.aitextura.com/reference) можно найти операцию по задаче, пути или `operationId`, проверить тип операции и скопировать пример. [Swagger UI](https://api.aitextura.com/swagger/) · [OpenAPI JSON](https://api.aitextura.com/openapi.json)
 
 Для GET контекста передайте ключ в заголовке. Пример читает его из переменной и подаёт заголовок через stdin, чтобы значение не оказалось в аргументах процесса `curl`.
 
@@ -143,7 +152,7 @@ printf 'Authorization: Bearer %s\n' "$AITEXTURA_MCP_TOKEN" |
 
 ### Подключите компактный MCP
 
-По умолчанию используйте [полный адрес MCP](https://api.aitextura.com/mcp). Клиент с ограниченным контекстом может использовать `https://api.aitextura.com/mcp/compact` с тем же ключом. В компактном подключении доступны `get_context`, `search_operations`, `describe_operation`, `read_operation` и `prepare_change`.
+По умолчанию используйте `https://api.aitextura.com/mcp`. Клиент с ограниченным контекстом может использовать `https://api.aitextura.com/mcp/compact` с тем же ключом. В компактном подключении доступны `get_context`, `search_operations`, `describe_operation`, `read_operation` и `prepare_change`.
 
 - Для разрешённого чтения вызовите `read_operation`, например с `{"name":"get_response_performance","arguments":{"from":"2026-11-01","to":"2026-11-07"}}`.
 - Для подготовки изменения передайте в `prepare_change` имя разрешённой операции и её аргументы, например `{"name":"propose_rename_agent","arguments":{"target":"000000000000000000000001","name":"Помощник по доставке"}}`. Проверка и подтверждение проходят в кабинете.
@@ -181,6 +190,33 @@ printf 'Authorization: Bearer %s\n' "$AITEXTURA_MCP_TOKEN" |
 Для отправки файла нужны права **Вложения в поддержку** и **Предложения изменений**. Сначала временно загрузите файл для своего обращения. Для REST доступна multipart-операция `POST /v1/support/attachments/file`. В архиве навыка есть скрипт `scripts/stage-support-attachment.py`, который принимает явный абсолютный путь и ID обращения. В JSON-клиенте используйте `start_support_attachment_upload` и `upload_support_attachment_part` по схеме.
 
 Передайте `issueId` и `uploadId` в `propose_support_attachment`. Откройте полученный `reviewUrl` и подтвердите отправку, пока временная загрузка действует.
+
+### Подготовьте файл для базы знаний
+
+Выберите папку базы знаний в текущей организации и явно укажите локальный файл. Поддерживаются PDF, DOCX, XLSX, PPTX, CSV, TXT, MD и MARKDOWN до 25 МиБ. Для загрузки нужны `workspace:read` и `knowledge:upload`, права `knowledge.view` и `knowledge.edit` и доступ к базе знаний по тарифу.
+
+Скрипт из ZIP принимает абсолютный путь и ID папки. Он берёт ключ из локального окружения и выводит только `uploadId`.
+
+~~~bash
+python3 scripts/stage-knowledge-file.py --file '/absolute/path/guide.pdf' --folder '000000000000000000000001'
+~~~
+
+Для своего REST-клиента используйте `POST /v1/knowledge/files/upload/file` с multipart-полем `file` и заголовками `X-Knowledge-Folder-Id` и `X-Upload-Id`. `X-Upload-Id` содержит 24 строчных шестнадцатеричных символа. Для JSON есть `start_knowledge_file_upload` с полями `folderId`, `uploadId`, `fileName`, `mimeType`, `size`, `sha256` и `upload_knowledge_file_part` с полями `folderId`, `uploadId`, `partNumber`, `dataBase64`. Сверяйте размер частей и нумерацию со схемой. Чтобы проверить состояние загрузки, вызовите `get_knowledge_file_upload_status` с `folderId` и `uploadId` (REST `POST /v1/knowledge/files/upload/status`).
+
+Получите `folderId` из `list_knowledge_folders`. Используйте ID папки с подключённой базой знаний. Для системного раздела «Агенты» выберите папку нужного ИИ-сотрудника внутри него.
+
+После передачи файла вызовите `propose_knowledge_file` с `folderId` и `uploadId`. Для этого требуется `changes:propose`. Откройте `reviewUrl` под своим аккаунтом и подтвердите импорт в кабинете. Временная загрузка хранится 30 минут. Подтвердите её в течение 15 минут после создания предложения и до окончания срока загрузки.
+
+Проверьте результат через `get_knowledge_file_upload_status` с тем же ключом и идентификаторами. После отправки сведения о загрузке доступны примерно сутки.
+
+| Статус | Что это значит |
+| --- | --- |
+| `uploading` | Переданы ещё не все части файла. |
+| `ready_to_propose` | Файл передан. Чтобы получить ссылку на подтверждение, вызовите `propose_knowledge_file`. |
+| `awaiting_confirmation` | Действующая ссылка ждёт вашего подтверждения. |
+| `submitting` или `processing` | Система принимает или обрабатывает документ. Дождитесь результата. |
+| `indexed` | Документ обработан, в поисковом индексе есть его фрагменты. |
+| `failed` или `uncertain` | Произошла ошибка или нет достоверного результата. Проверьте уже созданную запись в кабинете перед повторной отправкой. |
 
 ## Подключите кабинет к OpenClaw или Hermes
 
