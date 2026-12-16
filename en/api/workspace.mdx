@@ -3,7 +3,7 @@ title: "API and MCP"
 description: "Connect Codex, Claude Code, LiteLLM, or another MCP client to your AI TEXTURA organization with a personal access key."
 ---
 
-One personal key works with the AI TEXTURA REST API and MCP in the selected organization. Codex and Claude Code connect over MCP, LiteLLM can import tools from OpenAPI, and custom apps can use REST. Find routes, inputs, and examples in the [API and MCP reference](https://api.aitextura.com/). [OpenAPI JSON](https://api.aitextura.com/openapi.json)
+One personal key works with the AI TEXTURA REST API and MCP in the selected organization. Codex and Claude Code connect over MCP, LiteLLM can import tools from OpenAPI, and custom apps can use REST. Find routes, inputs, and examples in the [API and MCP reference](https://api.aitextura.com/reference). [Swagger UI](https://api.aitextura.com/swagger/) · [OpenAPI JSON](https://api.aitextura.com/openapi.json)
 
 For OpenClaw and Hermes hosted by AI TEXTURA, the organization owner can [enable workspace access in the agent settings](#connect-the-workspace-to-openclaw-or-hermes).
 
@@ -23,6 +23,7 @@ A key belongs to your account and the organization selected when you created it.
 | **Billing** · `billing:read` | Read available balance, plan, and usage information. |
 | **Content** · `content:read` | Read permitted AI Employee instructions, FAQ entries, and rules. |
 | **Conversations** · `conversations:read` | Read permitted conversations, messages, profile details, and your own support requests. |
+| **Knowledge file uploads** · `knowledge:upload` | Temporarily stage a file in a folder you can view and edit. Preparing an import also requires **Propose changes**. |
 | **Support attachments** · `support:attachments` | Temporarily upload a file for one of your support requests. Sending also requires **Propose changes** and confirmation in the workspace. |
 | **Propose changes** · `changes:propose` | Create drafts for you to review and confirm in the workspace. |
 
@@ -88,7 +89,7 @@ Launch Claude Code from the terminal where you set the variable. Open `/mcp` to 
 3. For a personal gateway, set `auth_type: bearer_token` and supply the AI TEXTURA key as `auth_value` through the gateway's secure configuration. Restrict access to that configuration and MCP server to the key owner. Use the gateway's own credentials to access LiteLLM.
 4. Call the imported `get_context` tool. LiteLLM can prefix tool names with the alias. Pass JSON POST parameters in the tool's `body` object.
 
-For example, send `{"body":{"period":"last7"}}` to `get_conversation_overview`. Use `availableOperations` to check what the key can call, since the OpenAPI import can list additional operations. Use the [support attachment workflow](#prepare-a-support-attachment) for file uploads. [LiteLLM OpenAPI import](https://docs.litellm.ai/docs/mcp_openapi)
+For example, send `{"body":{"period":"last7"}}` to `get_conversation_overview`. Use `availableOperations` to check what the key can call, since the OpenAPI import can list additional operations. For file uploads, see [support attachments](#prepare-a-support-attachment) or [knowledge files](#prepare-a-knowledge-file). [LiteLLM OpenAPI import](https://docs.litellm.ai/docs/mcp_openapi)
 
 ### Other MCP clients
 
@@ -96,12 +97,20 @@ Choose **Streamable HTTP**, enter `https://api.aitextura.com/mcp`, and use the c
 
 ## Install the AI TEXTURA skill
 
-Download the [AI TEXTURA skill (ZIP)](https://app.aitextura.com/downloads/aitextura.zip) and extract the entire `aitextura` folder. It includes `SKILL.md`, setup guides, and a local helper for staging support attachments.
+In [Settings → API and MCP](https://app.aitextura.com/settings?tab=mcp), choose **Codex** or **Claude Code**. Select **Copy message** and send the text to your client. The message includes the skill URL and asks the client to check the connection. Keep your key in your local environment. If the client cannot access the link, attach the ZIP to the message.
+
+### Manual installation
+
+Download the [AI TEXTURA skill (ZIP)](https://api.aitextura.com/downloads/aitextura.zip) and extract the entire `aitextura` folder. It includes `SKILL.md`, setup guides, and local helpers for staging support attachments and knowledge files.
 
 - **Codex** — copy the folder to `~/.agents/skills/aitextura` for personal use or to `.agents/skills/aitextura` in the project. In a new session, invoke `$aitextura`. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 - **Claude Code** — copy the folder to `~/.claude/skills/aitextura` or the project's `.claude/skills/aitextura`. Invoke `/aitextura`. [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load)
 
+Copy the ready-to-send request for Codex or Claude Code from `references/install-en.md` and attach the ZIP. The client can verify workspace access while the key stays in the local environment. If the primary download is unavailable, use the [backup ZIP download](https://app.aitextura.com/downloads/aitextura.zip).
+
 The skill helps the client choose tools and interpret results. Configure the MCP connection and its credential separately. When moving the skill to another computer, copy the folder and set up the secret on the new device.
+
+The MCP address is for clients. Opening `https://api.aitextura.com/mcp` in a browser sends GET, which can return `405 Method Not Allowed`. Use the [API and MCP reference](https://api.aitextura.com/reference) or [Swagger UI](https://api.aitextura.com/swagger/) to browse operations.
 
 ### Add project instructions
 
@@ -109,7 +118,7 @@ The skill ZIP includes `aitextura/references/AGENTS.md` for Codex and `aitextura
 
 ## Test the REST API
 
-Use the [interactive reference](https://api.aitextura.com/) to find an operation by task, path, or `operationId`, check its type, and copy an example. [OpenAPI JSON](https://api.aitextura.com/openapi.json)
+Use the [interactive reference](https://api.aitextura.com/reference) to find an operation by task, path, or `operationId`, check its type, and copy an example. [Swagger UI](https://api.aitextura.com/swagger/) · [OpenAPI JSON](https://api.aitextura.com/openapi.json)
 
 Send the key in the authorization header for the context GET request. This example passes the header to `curl` through stdin to keep the secret out of process arguments.
 
@@ -143,7 +152,7 @@ Start with `get_context` and empty MCP arguments. Check the organization, expira
 
 ### Use the compact MCP endpoint
 
-Use [the full MCP endpoint](https://api.aitextura.com/mcp) by default. A context-limited client can use `https://api.aitextura.com/mcp/compact` with the same key. The compact tool list contains `get_context`, `search_operations`, `describe_operation`, `read_operation`, and `prepare_change`.
+Use `https://api.aitextura.com/mcp` by default. A context-limited client can use `https://api.aitextura.com/mcp/compact` with the same key. The compact tool list contains `get_context`, `search_operations`, `describe_operation`, `read_operation`, and `prepare_change`.
 
 - Call `read_operation` with `{"name":"get_response_performance","arguments":{"from":"2026-11-01","to":"2026-11-07"}}` to run a permitted read.
 - Call `prepare_change` with a permitted proposal name and its arguments, such as `{"name":"propose_rename_agent","arguments":{"target":"000000000000000000000001","name":"Delivery assistant"}}`. Review and confirmation happen in the workspace.
@@ -181,6 +190,33 @@ If confirmation is unavailable after revocation, expiration, or a permission cha
 Sending a file requires **Support attachments** and **Propose changes**. First stage the file for your own request. REST supports the multipart operation `POST /v1/support/attachments/file`. The skill ZIP includes `scripts/stage-support-attachment.py`, which takes an explicit absolute path and issue ID. In a JSON client, use `start_support_attachment_upload` and `upload_support_attachment_part` according to the schema.
 
 Pass `issueId` and `uploadId` to `propose_support_attachment`. Open the returned `reviewUrl` and confirm sending while the staging upload is still valid.
+
+### Prepare a knowledge file
+
+Select a knowledge folder in the current organization and explicitly choose a local file. Supported formats are PDF, DOCX, XLSX, PPTX, CSV, TXT, MD and MARKDOWN up to 25 MiB. Staging requires `workspace:read`, `knowledge:upload`, the `knowledge.view` and `knowledge.edit` permissions, and a plan with knowledge access.
+
+The ZIP helper takes an absolute path and folder ID. It uses the key from the local environment and prints only `uploadId`.
+
+~~~bash
+python3 scripts/stage-knowledge-file.py --file '/absolute/path/guide.pdf' --folder '000000000000000000000001'
+~~~
+
+For a REST client, use `POST /v1/knowledge/files/upload/file` with the multipart field `file` and the `X-Knowledge-Folder-Id` and `X-Upload-Id` headers. The upload ID contains 24 lowercase hexadecimal characters. JSON clients can use `start_knowledge_file_upload` with `folderId`, `uploadId`, `fileName`, `mimeType`, `size` and `sha256`, then `upload_knowledge_file_part` with `folderId`, `uploadId`, `partNumber` and `dataBase64`. Follow the schema for part sizes and numbering. To check staging, call `get_knowledge_file_upload_status` with `folderId` and `uploadId` (REST `POST /v1/knowledge/files/upload/status`).
+
+Get `folderId` from `list_knowledge_folders`. Choose a folder with a linked knowledge store. For folders under the system Agents section, choose the AI employee’s own folder.
+
+After staging the file, call `propose_knowledge_file` with `folderId` and `uploadId`. This requires `changes:propose`. Open `reviewUrl` with your own account and confirm the import in the workspace. Staging lasts 30 minutes. Confirm within 15 minutes of the proposal and before staging expires.
+
+Check progress with `get_knowledge_file_upload_status` using the same key and IDs. After submission, upload details are available for about a day.
+
+| Status | Meaning |
+| --- | --- |
+| `uploading` | Parts of the file are still missing. |
+| `ready_to_propose` | Staging is complete. Call `propose_knowledge_file` for a review link. |
+| `awaiting_confirmation` | A live review link is waiting for your confirmation. |
+| `submitting` or `processing` | Submission or processing is in progress. Wait for the result. |
+| `indexed` | The search index contains chunks from this document. |
+| `failed` or `uncertain` | Processing failed or the outcome is unknown. Check the existing record before submitting again. |
 
 ## Connect the workspace to OpenClaw or Hermes
 
