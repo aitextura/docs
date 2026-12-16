@@ -132,6 +132,7 @@
                 "pages": [
                   "en/guides/organization",
                   "en/guides/account-settings",
+                  "en/api/workspace",
                   "en/guides/finance",
                   "en/guides/referral",
                   "en/guides/support"
@@ -322,6 +323,7 @@
                 "pages": [
                   "ru/guides/organization",
                   "ru/guides/account-settings",
+                  "ru/api/workspace",
                   "ru/guides/finance",
                   "ru/guides/referral",
                   "ru/guides/support"
