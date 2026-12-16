@@ -176,6 +176,11 @@ Repeat requests for safe aggregate reports can reuse results for up to 30 second
 
 Check the reporting period, time zone, and coverage limits. In booking reports, distinguish a creation attempt, a returned booking number, and a later status check. Without the later check, the final status is unknown. Conversation reads return permitted messages. Contact details and attachments are hidden. Profile reads show field labels and whether they are filled.
 
+- `get_balance` returns `walletStatus: "available"` for an existing wallet. If the wallet has yet to be created, REST returns HTTP 200 with `walletStatus: "not_created"`, `grant: null`, `extra: null`, and `extraEnabled: false`. Those nulls mean there is no wallet balance to report.
+- `get_response_diagnostics` and `get_conversation_overview` use the same filters. Test chats are excluded from `list_chat_profile_change_history` and `get_inbox_chat_state`. A permitted test chat is still available through `get_chat`.
+- For `list_failed_reply_evidence`, send `from` and `to` as ISO 8601 date-times with seconds and a timezone. `2026-11-01T00:00:00Z` and `2026-11-01T03:00:00+03:00` describe the same instant. The window includes `from` and excludes `to`, up to 31 days.
+- `get_knowledge_diagnostics` splits completed documents into `completedWithChunks` (confirmed fragments), `completedWithZeroChunks` (an explicit zero), and `completedWithUnknownChunks` (missing evidence). AI TEXTURA checks linked LlamaIndex stores in Qdrant. Legacy OpenAI and Google stores are not queried, so their unverified counts fall under unknown. See `chunkVerification.state` for coverage.
+
 ## Confirm changes in the workspace
 
 1. Ask the client to draft a proposal, such as renaming an employee. `propose_rename_agent` returns a `proposalId` and `reviewUrl` with `awaiting_confirmation`.
@@ -185,9 +190,15 @@ Check the reporting period, time zone, and coverage limits. In booking reports, 
 
 If confirmation is unavailable after revocation, expiration, or a permission change, check your access and the resource state before creating a new proposal.
 
+Repeating an identical `propose_create_instruction_hub_item` request through the same connection reuses the pending draft while it is valid. The private instruction is created only after confirmation.
+
+`propose_move_document` moves a document between compatible folders in the same knowledge storage. `propose_set_no_data_instruction` requires the AI employee's no-data mode to be `generated_prompt`.
+
 ### Prepare a support attachment
 
 Sending a file requires **Support attachments** and **Propose changes**. First stage the file for your own request. REST supports the multipart operation `POST /v1/support/attachments/file`. The skill ZIP includes `scripts/stage-support-attachment.py`, which takes an explicit absolute path and issue ID. In a JSON client, use `start_support_attachment_upload` and `upload_support_attachment_part` according to the schema.
+
+For support and knowledge uploads, use a filename up to 120 characters without path components, personal data, or secrets. Calendar dates from 1900 to 2099 work as `DDMMYYYY`, `YYYYMMDD`, or with consistent separators `.`, `-`, or `_`. If HTTP 400 returns `invalid_file_name`, rename the file and retry.
 
 Pass `issueId` and `uploadId` to `propose_support_attachment`. Open the returned `reviewUrl` and confirm sending while the staging upload is still valid.
 
