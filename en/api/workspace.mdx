@@ -156,7 +156,7 @@ Use `https://api.aitextura.com/mcp` by default. A context-limited client can use
 
 - Call `read_operation` with `{"name":"get_response_performance","arguments":{"from":"2026-11-01","to":"2026-11-07"}}` to run a permitted read.
 - Call `prepare_change` with a permitted proposal name and its arguments, such as `{"name":"propose_rename_agent","arguments":{"target":"000000000000000000000001","name":"Delivery assistant"}}`. Review and confirmation happen in the workspace.
-- Use the full connection or REST to stage a file. Compact mode does not provide direct file uploads.
+- Use full MCP or REST with the same key for file operations. Compact mode excludes file uploads, attachment proposals, and upload status checks through `get_knowledge_file_upload_status`. Check `availableOperations` in the `get_context` response for your current connection before calling an operation.
 
 Repeat requests for safe aggregate reports can reuse results for up to 30 seconds. Settings, balances and conversations are read fresh.
 
