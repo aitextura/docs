@@ -204,6 +204,12 @@
                   "ru/terms-and-policies/privacy-consent",
                   "ru/terms-and-policies/promo-consent"
                 ]
+              },
+              {
+                "group": "Components",
+                "pages": [
+                  "en/terms-and-policies/third-party-licenses"
+                ]
               }
             ]
           },
@@ -394,6 +400,12 @@
                 "pages": [
                   "ru/terms-and-policies/privacy-consent",
                   "ru/terms-and-policies/promo-consent"
+                ]
+              },
+              {
+                "group": "Компоненты",
+                "pages": [
+                  "ru/terms-and-policies/third-party-licenses"
                 ]
               }
             ]
