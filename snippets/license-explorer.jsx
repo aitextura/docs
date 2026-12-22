@@ -28,7 +28,22 @@ export const LicenseExplorer = ({lang="ru", embedded, documents, archive}) => {
   const cache=useRef({})
   const listTop=useRef(null)
   const search=useRef(null)
-  const source="/assets/licenses/"
+  // Both sources use the same immutable snapshot. Local Mintlify serves .txt and .zip directly, production does not.
+  const revision="7771232cb9c06086df03429409d5493e898e965b"
+  const source="https://raw.githubusercontent.com/aitextura/docs/"+revision+"/assets/licenses/"
+  const mirror="https://cdn.jsdelivr.net/gh/aitextura/docs@"+revision+"/assets/licenses/"
+  const readFile=async file=>{
+    for(const root of [source,mirror]){
+      const request=new AbortController()
+      const timeout=setTimeout(()=>request.abort(),10000)
+      try{
+        const response=await fetch(root+file,{credentials:"omit",referrerPolicy:"no-referrer",signal:request.signal})
+        if(response.ok)return await response.json()
+      }catch{ /* Try the other host before displaying the archive link. */ }
+      finally{clearTimeout(timeout)}
+    }
+    throw Error("License file unavailable")
+  }
   const num=n=>n.toLocaleString(ru?"ru-RU":"en-US",{useGrouping:true})
   const split = license => license==="Pipedream SAL 1.0" ? [license] : license.replace(/[()]/g,"").split(/\s+(?:AND|OR|WITH)\s+/)
   const label = s => s==="Unknown" ? words("Не указана","Unspecified") : s==="Conflict"?words("Нужна сверка","Needs review"):s
@@ -44,7 +59,7 @@ export const LicenseExplorer = ({lang="ru", embedded, documents, archive}) => {
   useEffect(()=>{
     if(embedded)return
     let active=true
-    fetch(source+"catalog.txt").then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{
+    readFile("catalog.txt").then(d=>{
       if(!Array.isArray(d.rows)||!d.licenses)throw Error()
       if(active)setData(d)
     }).catch(()=>{if(active)setFailed(true)})
@@ -78,7 +93,7 @@ export const LicenseExplorer = ({lang="ru", embedded, documents, archive}) => {
       if(active)setNotice(b[textId])}
     const existing=documents?.[key]||cache.current[key]
     if(existing&&existing[textId])accept(existing)
-    else fetch(source+"terms-"+key+".txt").then(r=>{if(!r.ok)throw Error();return r.json()}).then(accept).catch(()=>{if(active)setProblem(true)})
+    else readFile("terms-"+key+".txt").then(accept).catch(()=>{if(active)setProblem(true)})
     return ()=>{active=false}
   },[textId,opened,choice])
   const show=(id,i=0)=>{
